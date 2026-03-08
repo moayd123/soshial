@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@plugin './hero.js';
+/* Note: You may need to change the path to fit your project structure */
+@source '../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+@custom-variant dark (&:is(.dark *));
+
+
+
+
+@utility container{
+  margin:auto;
+  @media (width >= 96rem ){
+    max-width: 85rem ;
+  }
+
+}
+
+
+@layer components{
+  .link{
+    @apply text-lg after:h-[3px] after:w-0 after:bg-blue-600 after:absolute relative after:-bottom-1 after:start-0 hover:after:w-full after:transition-all after:duration-200 hover:font-semibold
+  }
+  .input{
+    @apply w-full bg-gray-100 px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-blue-600 outline-0 my-3
+  }
+  .btn{
+    @apply w-full bg-blue-600 text-white py-2 px-3 rounded-xl text-xl hover:bg-white hover:text-blue-600 border-2 hover:border-blue-600 transition-all duration-100 cursor-pointer my-3
+  }
+}
